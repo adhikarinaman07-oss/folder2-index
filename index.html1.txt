@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockWorld Demo</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logo img {
+      height: 35px;
+      border-radius: 6px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #00b7ff;
+    }
+
+    .hero {
+      padding: 80px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background: #00b7ff;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .games {
+      padding: 40px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: #1d1d1d;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .login-box {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-content {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .profile {
+      margin: 20px;
+      background: #181818;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Roblox_%282025%29_%28App_Icon%29.svg/500px-Roblox_%282025%29_%28App_Icon%29.svg.png" alt="logo">
+    <span>BlockWorld</span>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#" onclick="openLogin()">Login</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Play. Build. Explore.</h1>
+  <p>Your gaming world starts here</p>
+  <button onclick="openLogin()">Get Started</button>
+</section>
+
+<section class="games" id="games">
+  <h2>Games</h2>
+  <div class="game-grid">
+    <div class="card">Battle City</div>
+    <div class="card">Sky Adventures</div>
+    <div class="card">Racing Rush</div>
+  </div>
+</section>
+
+<div class="login-box" id="loginBox" style="display:none;">
+  <div class="login-content">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="closeLogin()">Close</button>
+  </div>
+</div>
+
+<section class="profile" id="profile" style="display:none;">
+  <h2>User Profile</h2>
+  <p id="showUser"></p>
+  <p id="showPass"></p>
+</section>
+
+<script>
+function openLogin(){
+  document.getElementById('loginBox').style.display='flex';
+}
+
+function closeLogin(){
+  document.getElementById('loginBox').style.display='none';
+}
+
+function login(){
+  let u=document.getElementById('username').value;
+  let p=document.getElementById('password').value;
+
+  if(!u || !p){
+    alert('Please fill all fields');
+    return;
+  }
+
+  let data={username:u,password:p};
+
+  localStorage.setItem('userData',JSON.stringify(data));
+
+  document.getElementById('showUser').innerText="Username: "+u;
+  document.getElementById('showPass').innerText="Password: "+p;
+
+  document.getElementById('profile').style.display='block';
+
+  closeLogin();
+
+  alert('Login saved successfully!');
+}
+
+window.onload=function(){
+  let saved=localStorage.getItem('userData');
+  if(saved){
+    let data=JSON.parse(saved);
+    document.getElementById('showUser').innerText="Username: "+data.username;
+    document.getElementById('showPass').innerText="Password: "+data.password;
+    document.getElementById('profile').style.display='block';
+  }
+}
+</script>
+
+</body>
+</html>
